@@ -23,6 +23,7 @@
  */
 
 #include <assert.h>
+#include <boot-tests.h>
 #include <interface/hwbcc/hwbcc.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -70,6 +71,7 @@ void boot(int cpu) {
     size_t cmdline_len;
     const char* port;
     const char boottest_cmd[] = "boottest ";
+    const char local_test_prefix[] = "local:";
     char test_result[256];
     struct trusty_ipc_iovec iovec = {
             .base = test_result,
@@ -289,6 +291,13 @@ void boot(int cpu) {
     ret = arch_start_secondary_cpus();
     if (ret) {
         log_msg("Failed to start secondary CPUs\n");
+        return;
+    }
+
+    if (starts_with(local_test_prefix, port, strlen(port))) {
+        status = run_local_boot_test(port + sizeof(local_test_prefix) - 1,
+                                     &trusty_dev, ipc_dev);
+        host_exit(status);
         return;
     }
 

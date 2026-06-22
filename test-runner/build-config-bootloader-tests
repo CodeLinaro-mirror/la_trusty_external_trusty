@@ -1,0 +1,3 @@
+[
+    local_boot_test("boot_test"),
+]
