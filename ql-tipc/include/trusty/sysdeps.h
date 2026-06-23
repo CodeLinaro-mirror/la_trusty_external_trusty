@@ -97,28 +97,38 @@ void trusty_printf(const char* format, ...);
 /*
  * Copy @n bytes from @src to @dest.
  */
-void* trusty_memcpy(void* dest, const void* src, size_t n);
+static inline void* trusty_memcpy(void* dest, const void* src, size_t n) {
+    return __builtin_memcpy(dest, src, n);
+}
 /*
  * Set @n bytes starting at @dest to @c. Returns @dest.
  */
-void* trusty_memset(void* dest, const int c, size_t n);
+static inline void* trusty_memset(void* dest, const int c, size_t n) {
+    return __builtin_memset(dest, c, n);
+}
 /*
  * Copy string from @src to @dest, including the terminating NULL byte.
  *
  * The size of the array at @dest should be long enough to contain the string
  * at @src, and should not overlap in memory with @src.
  */
-char* trusty_strcpy(char* dest, const char* src);
+static inline char* trusty_strcpy(char* dest, const char* src) {
+    return __builtin_strcpy(dest, src);
+}
 /*
  * Returns the length of @str, excluding the terminating NULL byte.
  */
-size_t trusty_strlen(const char* str);
+static inline size_t trusty_strlen(const char* str) {
+    return __builtin_strlen(str);
+}
 /*
  * Compare two strings, returns zero if strings are identical, else returns
  * integer less than or greater than zero respectively if @str1 if less than
  * or greater than @str2.
  */
-int trusty_strcmp(const char* str1, const char* str2);
+static inline int trusty_strcmp(const char* str1, const char* str2) {
+    return __builtin_strcmp(str1, str2);
+}
 /*
  * Allocate @n elements of size @size. Initializes memory to 0, returns pointer
  * to it.

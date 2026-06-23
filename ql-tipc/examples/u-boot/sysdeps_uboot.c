@@ -59,22 +59,6 @@ void trusty_printf(const char* format, ...) {
     va_end(ap);
 }
 
-void* trusty_memcpy(void* dest, const void* src, size_t n) {
-    return memcpy(dest, src, n);
-}
-
-void* trusty_memset(void* dest, const int c, size_t n) {
-    return memset(dest, c, n);
-}
-
-char* trusty_strcpy(char* dest, const char* src) {
-    return strcpy(dest, src);
-}
-
-size_t trusty_strlen(const char* str) {
-    return strlen(str);
-}
-
 void* trusty_calloc(size_t n, size_t size) {
     return calloc(n, size);
 }
