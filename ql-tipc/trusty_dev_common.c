@@ -260,11 +260,11 @@ static unsigned long trusty_std_call_helper(struct trusty_dev* dev,
     return ret;
 }
 
-static int32_t trusty_std_call32(struct trusty_dev* dev,
-                                 uint32_t smcnr,
-                                 uint32_t a0,
-                                 uint32_t a1,
-                                 uint32_t a2) {
+int32_t trusty_std_call32(struct trusty_dev* dev,
+                          uint32_t smcnr,
+                          uint32_t a0,
+                          uint32_t a1,
+                          uint32_t a2) {
     int ret;
 
     trusty_assert(dev);
