@@ -27,7 +27,7 @@
 #include <stddef.h>
 #include <virtio-console.h>
 
-#define MIN(x, y) (((x) < (y)) ? (x) : (y))
+#include <shared/lk/macros.h>
 
 /**
  * init_log() - Enable the default logger.
