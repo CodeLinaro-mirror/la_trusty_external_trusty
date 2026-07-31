@@ -38,6 +38,7 @@ MODULE_DISABLE_CFI := true
 MODULE_DISABLE_SCS := true
 
 QL_TIPC = $(LOCAL_DIR)/../ql-tipc
+MUSL_DIR := external/trusty/musl
 
 # If the build supports RPMB start the proxy.
 ifeq (true,$(call TOBOOL,$(STORAGE_HAS_RPMB)))
@@ -60,6 +61,7 @@ MODULE_SRCS += \
 	$(LOCAL_DIR)/test-runner.c \
 	$(LOCAL_DIR)/test-runner-storage.c \
 	$(LOCAL_DIR)/test-runner-sysdeps.c \
+	$(MUSL_DIR)/src/string/strncmp.c \
 	$(LOCAL_DIR)/test-runner-comm-port.c \
 	$(LOCAL_DIR)/tests/boot_test/boot_test.c \
 	$(LOCAL_DIR)/tests/local-boot-tests.c \
