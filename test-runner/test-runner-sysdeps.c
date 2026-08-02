@@ -22,8 +22,11 @@
  * SOFTWARE.
  */
 
+#include <stdarg.h>
+#include <stdio.h>
 #include <test-runner-arch.h>
 #include <trusty/sysdeps.h>
+#include <utils.h>
 
 #define HEAP_ALLOC_ALIGNMENT (8U)
 /* Size limits for bump allocators (trusty_calloc and trusty_alloc_pages) */
@@ -111,7 +114,14 @@ void trusty_abort(void) {
     __builtin_unreachable();
 }
 
-void trusty_printf(const char* format, ...) {}
+void trusty_printf(const char* format, ...) {
+    char buf[256];
+    va_list ap;
+    va_start(ap, format);
+    vsnprintf(buf, sizeof(buf), format, ap);
+    va_end(ap);
+    log_msg(buf);
+}
 
 void* trusty_memcpy(void* dest, const void* src, size_t n) {
     return memcpy(dest, src, n);
