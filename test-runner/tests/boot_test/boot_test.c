@@ -23,7 +23,12 @@
  */
 
 #include <boot-tests.h>
+#include <trusty_unittest.h>
 #include <utils.h>
+
+TEST(boot_test, basic) {
+    EXPECT_EQ(1, 1);
+}
 
 /**
  * run_boot_test() - Run a simple bootloader-side boot test.
@@ -31,11 +36,10 @@
  * @ipc_dev: Trusty IPC device.
  *
  * This test verifies that the local boot test framework is working.
- * It simply logs a message and returns success.
+ * It runs the unittest suite containing the boot tests.
  *
  * Return: 0 on success, or a negative error code on failure.
  */
 int run_boot_test(struct trusty_dev* tdev, struct trusty_ipc_dev* ipc_dev) {
-    log_msg("Boot test passed\n");
-    return 0;
+    return RUN_ALL_TESTS() ? 0 : -1;
 }
