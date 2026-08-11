@@ -45,12 +45,25 @@ enum test_message_header {
     TEST_MESSAGE = 2,
 };
 
-bool starts_with(const char* str1, const char* str2, size_t str2_len) {
-    for (size_t i = 0; i < str2_len; i++) {
-        if (str1[i] == '\0') {
+/**
+ * starts_with() - Checks if a string starts with a given prefix.
+ * @prefix:     The prefix string (null-terminated).
+ * @str:        The input string to check.
+ * @str_len:    The length of the input string @str.
+ *
+ * This helper checks if @str starts with the prefix @prefix. Note that an exact
+ * match (i.e. @str_len is exactly equal to the length of @prefix) is not
+ * considered a prefix, and this function will return %false in that case.
+ *
+ * Return: %true if @str starts with the prefix @prefix (and is longer than it),
+ * %false otherwise.
+ */
+bool starts_with(const char* prefix, const char* str, size_t str_len) {
+    for (size_t i = 0; i < str_len; i++) {
+        if (prefix[i] == '\0') {
             return true;
         }
-        if (str1[i] != str2[i]) {
+        if (prefix[i] != str[i]) {
             return false;
         }
     }
