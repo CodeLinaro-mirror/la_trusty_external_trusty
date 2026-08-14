@@ -95,3 +95,40 @@ int arch_gic_init(struct trusty_dev* trusty_dev, int cpu) {
 
     return 0;
 }
+
+/**
+ * get_current_time_ns() - Retrieve the current system time in nanoseconds
+ *
+ * Reads the ARM physical counter (cntpct_el0) and frequency (cntfrq_el0)
+ * registers, performing a 64-bit scaled division to calculate the elapsed
+ * time in nanoseconds since boot.
+ *
+ * Return: The current system time in nanoseconds, or 0 if the counter
+ *         frequency is 0.
+ */
+uint64_t get_current_time_ns(void) {
+    uint64_t pct;
+    uint64_t frq;
+    __asm__ volatile("mrs %0, cntpct_el0" : "=r"(pct));
+    __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(frq));
+    if (frq == 0) {
+        return 0;
+    }
+
+    /*
+     * Calculate nanoseconds: time_ns = (pct * 10^9) / frq
+     *
+     * Direct multiplication (pct * 10^9) would overflow uint64_t if pct > 2^64 / 10^9
+     * (~1.84e10 ticks, or ~12.8 minutes at 24 MHz).
+     *
+     * To avoid overflow, split pct using division and modulo by frq:
+     * - (pct / frq) * 1000000000ULL: Whole seconds converted to nanoseconds.
+     *   Safe from overflow for up to ~584 years (2^64 / 10^9 seconds).
+     * - ((pct % frq) * 1000000000ULL) / frq: Remaining ticks in the fractional second.
+     *   Since (pct % frq) < frq, (pct % frq) * 10^9 is bounded by frq * 10^9.
+     *   Because CNTFRQ_EL0 bits [63:32] are RES0, frq < 2^32, ensuring that
+     *   (pct % frq) * 10^9 < 2^32 * 10^9 (~4.29e18), which is guaranteed to fit in
+     *   a 64-bit unsigned integer (max ~1.84e19) even in the worst case.
+     */
+    return (pct / frq) * 1000000000ULL + ((pct % frq) * 1000000000ULL) / frq;
+}

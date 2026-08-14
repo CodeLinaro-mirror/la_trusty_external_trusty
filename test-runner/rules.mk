@@ -38,6 +38,7 @@ MODULE_DISABLE_CFI := true
 MODULE_DISABLE_SCS := true
 
 QL_TIPC = $(LOCAL_DIR)/../ql-tipc
+MUSL_DIR := external/trusty/musl
 
 # If the build supports RPMB start the proxy.
 ifeq (true,$(call TOBOOL,$(STORAGE_HAS_RPMB)))
@@ -55,11 +56,15 @@ MODULE_INCLUDES += \
 	$(LKROOT)/include \
 	$(LKROOT)/include/shared/lk \
 	$(LKROOT)/lib/libc/include \
+	$(LKROOT)/lib/libc/include_common \
+	$(LKROOT)/lib/io/include \
 
 MODULE_SRCS += \
 	$(LOCAL_DIR)/test-runner.c \
 	$(LOCAL_DIR)/test-runner-storage.c \
 	$(LOCAL_DIR)/test-runner-sysdeps.c \
+	$(MUSL_DIR)/src/string/strncmp.c \
+	$(LKROOT)/lib/libc/printf.c \
 	$(LOCAL_DIR)/test-runner-comm-port.c \
 	$(LOCAL_DIR)/tests/boot_test/boot_test.c \
 	$(LOCAL_DIR)/tests/local-boot-tests.c \
@@ -85,6 +90,8 @@ endif
 MODULE_ADD_IMPLICIT_DEPS := false
 
 MODULE_COMPILEFLAGS += -fno-builtin
+MODULE_COMPILEFLAGS += -DWITH_NO_FP=1
+MODULE_COMPILEFLAGS += -fno-sanitize=all
 
 # qemu 9.0+ started enforcing alignment on memory accesses from EL2
 # See https://gitlab.com/qemu-project/qemu/-/issues/1204

@@ -39,6 +39,25 @@
 #include <virtio-console.h>
 #include <virtio-rpmb.h>
 
+/* Linker-defined symbols for constructors */
+extern void (*__init_array_start[])(void);
+extern void (*__init_array_end[])(void);
+
+/**
+ * call_constructors() - Call all global constructors.
+ *
+ * This function iterates over the `.init_array` section and executes
+ * each constructor. This is required because the test-runner's minimal
+ * startup code does not automatically call constructors, which are
+ * used by the trusty_unittest framework for test self-registration.
+ */
+static void call_constructors(void) {
+    size_t count = __init_array_end - __init_array_start;
+    for (size_t i = 0; i < count; i++) {
+        __init_array_start[i]();
+    }
+}
+
 enum test_message_header {
     TEST_PASSED = 0,
     TEST_FAILED = 1,
@@ -134,6 +153,9 @@ void boot(int cpu) {
         boot_next();
         return;
     }
+
+    /* Call constructors on the primary CPU before initializing anything else */
+    call_constructors();
 
     port = cmdline + sizeof(boottest_cmd) - 1;
 
