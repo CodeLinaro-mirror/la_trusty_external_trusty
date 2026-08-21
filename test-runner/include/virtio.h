@@ -194,14 +194,14 @@ uint64_t virtio_get_features(struct virtio_config* vio);
 
 /**
  * vq_init() - Initialize a virtq for the provided VirtIO device and sense.
- * @vq:       The uninitialized virtq
- * @vq_raw:   The uninitialized legacy-compatible VirtIO queue
- * @vio:      The VirtIO device the queue is for
- * @is_input: Whether buffers moving through the queue should be
- *            host->guest (input) or guest->host (output).
+ * @vq:         The uninitialized virtq
+ * @raw:        The uninitialized legacy-compatible VirtIO queue
+ * @vio:        The VirtIO device the queue is for
+ * @is_input:   Whether buffers moving through the queue should be host->guest
+ *              (input) or guest->host (output).
  *
- * It is reccomended that virtq_raw be statically allocated to avoid alignment
- * considerations.
+ * It is recommended that &struct virtq_raw be statically allocated to avoid
+ * alignment considerations.
  */
 void vq_init(struct virtq* vq,
              struct virtq_raw* raw,
@@ -231,6 +231,8 @@ void vq_kick(struct virtq* vq);
 /**
  * vq_ready() - Checks whether the device has processed another buffer.
  * @vq: The queue to check
+ *
+ * Return: %true if the device has processed another buffer, %false otherwise.
  */
 static inline bool vq_ready(struct virtq* vq) {
     return io_read_16(&vq->raw->used.idx) != vq->old_used_idx;
