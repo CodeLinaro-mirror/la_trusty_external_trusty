@@ -34,6 +34,8 @@ struct boot_test {
 
 int run_boot_test(struct trusty_dev* tdev, struct trusty_ipc_dev* ipc_dev);
 
+int run_hwbcc_test(struct trusty_dev* tdev, struct trusty_ipc_dev* ipc_dev);
+
 int run_keymaster_test(struct trusty_dev* tdev, struct trusty_ipc_dev* ipc_dev);
 
 int run_local_boot_test(const char* name,

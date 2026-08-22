@@ -29,6 +29,7 @@
 
 static const struct boot_test local_boot_tests[] = {
         {"boot_test", run_boot_test},
+        {"hwbcc", run_hwbcc_test},
         {"keymaster", run_keymaster_test},
 };
 
