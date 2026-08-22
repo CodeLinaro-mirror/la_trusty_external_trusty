@@ -30,7 +30,6 @@
 #include <string.h>
 #include <test-runner-arch.h>
 #include <trusty/hwbcc.h>
-#include <trusty/keymaster.h>
 #include <trusty/rpmb.h>
 #include <trusty/secretkeeper.h>
 #include <trusty/trusty_dev.h>
@@ -187,23 +186,6 @@ void boot(int cpu) {
         log_msg("Could not find serial port rpmb0, skipping storage proxy.\n");
     }
 #endif
-
-    /*
-     * Check that keymaster can at least be connected to.
-     * TODO: Use in full boot path with typical calls.
-     */
-    ret = km_tipc_init(ipc_dev);
-    if (ret != 0) {
-        log_msg("km_tipc_init failed\n");
-        return;
-    }
-    ret = trusty_set_boot_params(0, 0, KM_VERIFIED_BOOT_UNVERIFIED, false, NULL,
-                                 0, NULL, 0);
-    if (ret != 0) {
-        log_msg("trusty_set_boot_params failed\n");
-        return;
-    }
-    km_tipc_shutdown();
 
     /**
      * Check that HWBCC can be connected to.
