@@ -70,6 +70,7 @@ MODULE_SRCS += \
 	$(LOCAL_DIR)/tests/hwbcc_test.c \
 	$(LOCAL_DIR)/tests/keymaster_test.c \
 	$(LOCAL_DIR)/tests/local-boot-tests.c \
+	$(LOCAL_DIR)/tests/secretkeeper_test.c \
 	$(LOCAL_DIR)/virtio.c \
 	$(LOCAL_DIR)/virtio-console.c \
 	$(QL_TIPC)/hwbcc.c \

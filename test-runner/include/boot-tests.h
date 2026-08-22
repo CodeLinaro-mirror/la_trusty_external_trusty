@@ -41,3 +41,6 @@ int run_keymaster_test(struct trusty_dev* tdev, struct trusty_ipc_dev* ipc_dev);
 int run_local_boot_test(const char* name,
                         struct trusty_dev* tdev,
                         struct trusty_ipc_dev* ipc_dev);
+
+int run_secretkeeper_test(struct trusty_dev* tdev,
+                          struct trusty_ipc_dev* ipc_dev);
