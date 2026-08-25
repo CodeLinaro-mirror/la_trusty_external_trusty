@@ -67,6 +67,7 @@ MODULE_SRCS += \
 	$(LKROOT)/lib/libc/printf.c \
 	$(LOCAL_DIR)/test-runner-comm-port.c \
 	$(LOCAL_DIR)/tests/boot_test/boot_test.c \
+	$(LOCAL_DIR)/tests/keymaster_test.c \
 	$(LOCAL_DIR)/tests/local-boot-tests.c \
 	$(LOCAL_DIR)/virtio.c \
 	$(LOCAL_DIR)/virtio-console.c \

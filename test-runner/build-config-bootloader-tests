@@ -1,3 +1,4 @@
 [
     local_boot_test("boot_test"),
+    local_boot_test("keymaster"),
 ]
