@@ -1,4 +1,6 @@
 [
     local_boot_test("boot_test"),
+    local_boot_test("hwbcc"),
     local_boot_test("keymaster"),
+    local_boot_test("secretkeeper"),
 ]
